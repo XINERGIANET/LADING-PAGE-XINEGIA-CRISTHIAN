@@ -1,0 +1,8 @@
+{
+  "algorithm": "sha256 (saltos de línea normalizados a LF)",
+  "files": {
+    "support.js": "1d5402d76308a09051c1e02be62f6eb9b88690504423ab7fd561246679f0d8ae",
+    "vendor/react-dom.js": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+    "vendor/react.js": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+smoke-shots/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

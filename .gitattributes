@@ -1,0 +1,15 @@
+# Saltos de línea LF en el repositorio para todos los archivos de texto.
+* text=auto eol=lf
+
+# Los hooks se ejecutan con sh: siempre LF.
+.githooks/* text eol=lf
+
+# Binarios: nunca convertir.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

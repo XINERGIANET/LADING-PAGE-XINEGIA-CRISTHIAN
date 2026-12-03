@@ -1,0 +1,21 @@
+#!/bin/sh
+# Hook pre-push: abre la página en Chrome sin interfaz antes de subir los cambios.
+# Saltarlo en una emergencia: git push --no-verify  (el CI lo volverá a revisar)
+
+if [ ! -d node_modules/puppeteer-core ]; then
+  echo "pre-push: falta puppeteer-core; ejecuta 'npm install'. Se omite la prueba de renderizado (el CI la hará)." >&2
+  exit 0
+fi
+
+echo "pre-push: probando que la página renderice bien..."
+node scripts/smoke-test.mjs
+status=$?
+if [ "$status" -eq 2 ]; then
+  echo "pre-push: no se encontró Chrome; se omite la prueba (el CI la hará)." >&2
+  exit 0
+fi
+if [ "$status" -ne 0 ]; then
+  echo "" >&2
+  echo "pre-push: push bloqueado. Revisa los problemas de arriba (capturas en smoke-shots/)." >&2
+  exit 1
+fi
