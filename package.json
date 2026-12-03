@@ -1,0 +1,20 @@
+{
+  "name": "landing-xinergia",
+  "private": true,
+  "description": "Landing page de Xinergia (sitio estático) con chequeos de calidad y seguridad",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/quality-check.mjs",
+    "check:strict": "node scripts/quality-check.mjs --strict",
+    "integrity:update": "node scripts/quality-check.mjs --update-integrity",
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "test": "npm run check && npm run test:smoke",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Hook pre-commit: chequeo de calidad y seguridad antes de cada commit.
+# Se activa con: npm install   (o: git config core.hooksPath .githooks)
+# Saltarlo en una emergencia: git commit --no-verify  (el CI lo volverá a revisar)
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: Node.js no está instalado; no se pudo revisar el código." >&2
+  exit 1
+fi
+
+echo "pre-commit: revisando calidad y seguridad..."
+node scripts/quality-check.mjs || {
+  echo "" >&2
+  echo "pre-commit: commit bloqueado. Corrige los errores de arriba y vuelve a intentarlo." >&2
+  exit 1
+}
